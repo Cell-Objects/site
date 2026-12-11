@@ -278,7 +278,9 @@ body::after {
 }
 .cell3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
 .cell3d:active { cursor: grabbing; }
-.specimen.is-3d > .logo { display: none; }
+/* The drawing is only a fallback: hidden while the 3D cell loads, shown when WebGL or JavaScript is missing. */
+.specimen > .logo { display: none; }
+.specimen.no-3d > .logo { display: block; }
 .specimen .logo { width: 72%; height: auto; color: var(--acc); filter: drop-shadow(0 0 14px var(--acc-glow)) drop-shadow(0 0 3px var(--acc-glow)); animation: breathe 6s ease-in-out infinite; }
 .specimen-corner { position: absolute; inset: 14px; border: 1px dashed var(--rule-strong); border-radius: 10px; pointer-events: none; }
 .hero-figure figcaption { font-size: var(--t-sm); color: var(--ink-faint); margin-top: 0.75rem; display: flex; gap: 0.6rem; align-items: baseline; }
@@ -395,26 +397,74 @@ body::after {
 /* ---------- Mitosis: HUMAN DRIVEN ---------- */
 .shout { margin: 0 0 1.5rem; font-weight: 800; font-size: clamp(3.25rem, 9vw, 7.5rem); line-height: 0.84; letter-spacing: -0.045em; text-transform: uppercase; color: var(--ink); }
 
-/* ---------- Issue pages ---------- */
-.issue-head h1 { max-width: 30ch; font-size: clamp(2rem, 4.6vw, 3rem); }
-.issue-meta { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; align-items: baseline; color: var(--ink-soft); font-size: var(--t-md); margin: 0; }
-.issue-head .labels, .issue-notes { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 1rem 0 0; }
-.issue-notes > span { font-family: var(--mono); font-size: var(--t-sm); color: var(--ink-faint); margin-right: 0.3rem; }
-.conversation { padding-bottom: 3rem; max-width: 52rem; font-size: var(--t-lg); line-height: 1.6; overflow-wrap: anywhere; }
-.conversation > h2 {
-  font-size: var(--t-md); font-weight: 600; letter-spacing: 0; color: var(--ink-soft);
-  margin: 2.2rem 0 0.9rem; padding: 0.7rem 1rem; background: var(--sunk); border: 1px solid var(--rule); border-radius: 8px;
+/* ---------- Issue pages: laid out like GitHub's ---------- */
+.issue-head h1 { max-width: 34ch; font-size: clamp(2rem, 4.4vw, 3rem); }
+.issue-number { font-weight: 300; color: var(--ink-faint); }
+.issue-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; color: var(--ink-soft); font-size: var(--t-md); margin: 0; }
+.state-pill { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.85rem; border-radius: 999px; font-weight: 600; font-size: var(--t-sm); color: #fff; background: var(--acc-block); }
+.state-pill svg { width: 1rem; height: 1rem; }
+.state-pill-closed { background: light-dark(#8250df, #8957e5); }
+.state-pill-not-planned { background: light-dark(#59636e, #6e7681); }
+
+.issue-body { display: grid; grid-template-columns: minmax(0, 1fr) 12.5rem; gap: 2rem; align-items: start; padding-bottom: 3rem; }
+.gh-timeline { position: relative; min-width: 0; }
+.gh-timeline::before { content: ""; position: absolute; top: 0.5rem; bottom: 4rem; left: calc(1.25rem - 1px); width: 2px; background: var(--rule); }
+
+.gh-comment { position: relative; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; margin: 0 0 1.75rem; }
+.gh-avatar {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  background: hsl(var(--hue) 42% 40%); color: #fff; font-weight: 700; font-size: var(--t-md);
+  box-shadow: 0 0 0 3px var(--paper);
 }
-.conversation > h2:first-child { margin-top: 0.5rem; }
-.conversation h3, .conversation h4, .conversation h5, .conversation h6 { font-size: var(--t-lg); margin: 1.4rem 0 0.5rem; }
-.conversation pre { background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--rule); border-radius: 8px; padding: 0.9rem 1rem; overflow-x: auto; font-size: var(--t-sm); line-height: 1.5; }
-.conversation pre code { background: none; padding: 0; color: inherit; }
-.conversation blockquote { margin: 1rem 0; padding: 0.2rem 1rem; border-left: 3px solid var(--rule-strong); color: var(--ink-soft); }
-.conversation img { max-width: 100%; height: auto; border-radius: 6px; }
-.conversation table { display: block; overflow-x: auto; border-collapse: collapse; font-size: var(--t-sm); }
-.conversation th, .conversation td { border: 1px solid var(--rule); padding: 0.35rem 0.6rem; text-align: left; }
-.conversation hr { border: 0; border-top: 1px solid var(--rule); margin: 1.5rem 0; }
-.conversation-credit { margin-top: 2.5rem; }
+.gh-avatar-small { width: 1.9rem; height: 1.9rem; font-size: var(--t-sm); box-shadow: none; }
+.gh-box { position: relative; min-width: 0; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--panel); box-shadow: 0 1px 0 var(--rule); }
+.gh-box::before {
+  content: ""; position: absolute; top: 0.95rem; left: -0.45rem; width: 0.8rem; height: 0.8rem; transform: rotate(45deg);
+  background: var(--sunk); border-left: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong);
+}
+.gh-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; padding: 0.6rem 1rem;
+  background: var(--sunk); border-bottom: 1px solid var(--rule-strong); border-radius: 8px 8px 0 0;
+  font-size: var(--t-sm); color: var(--ink-soft);
+}
+.gh-head strong { color: var(--ink); font-size: var(--t-md); }
+.gh-by-author .gh-head, .gh-by-author .gh-box::before { background: var(--acc-tint); }
+.gh-badges { display: inline-flex; gap: 0.35rem; }
+.gh-badge { border: 1px solid var(--rule-strong); border-radius: 999px; padding: 0 0.55rem; font-size: var(--t-xs); font-weight: 500; color: var(--ink-soft); line-height: 1.7; }
+.gh-link { margin-left: auto; font-size: var(--t-sm); text-decoration: none; }
+.gh-body { padding: 1rem 1.25rem; font-size: var(--t-md); line-height: 1.6; overflow-wrap: anywhere; }
+.gh-body > :first-child { margin-top: 0; }
+.gh-body > :last-child { margin-bottom: 0; }
+.gh-body h3, .gh-body h4, .gh-body h5, .gh-body h6 { font-size: var(--t-lg); margin: 1.3rem 0 0.5rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule); }
+.gh-body pre { background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; overflow-x: auto; font-size: var(--t-sm); line-height: 1.5; }
+.gh-body pre code { background: none; padding: 0; color: inherit; }
+.gh-body blockquote { margin: 1rem 0; padding: 0.1rem 1rem; border-left: 0.25rem solid var(--rule-strong); color: var(--ink-soft); }
+.gh-body img { max-width: 100%; height: auto; border-radius: 6px; }
+.gh-body table { display: block; overflow-x: auto; border-collapse: collapse; font-size: var(--t-sm); margin: 1rem 0; }
+.gh-body th, .gh-body td { border: 1px solid var(--rule-strong); padding: 0.4rem 0.75rem; text-align: left; }
+.gh-body tr:nth-child(2n) td { background: var(--sunk); }
+.gh-body hr { border: 0; border-top: 2px solid var(--rule); margin: 1.5rem 0; }
+.gh-body ul, .gh-body ol { padding-left: 1.6rem; }
+.gh-body li + li { margin-top: 0.25rem; }
+.conversation-credit { margin: 0.5rem 0 0 3.5rem; }
+
+.gh-sidebar { position: sticky; top: 1.5rem; font-size: var(--t-sm); }
+.gh-side-block { padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.gh-side-block h2 { font-size: var(--t-sm); font-weight: 600; letter-spacing: 0; color: var(--ink-faint); margin: 0 0 0.5rem; }
+.gh-side-block p { margin: 0; color: var(--ink-soft); }
+.gh-side-block .labels, .gh-notes, .gh-participants { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.gh-none { color: var(--ink-faint); }
+.gh-open { width: 100%; justify-content: center; }
+@media (max-width: 1320px) {
+  .issue-body { grid-template-columns: 1fr; }
+  .gh-sidebar { position: static; order: -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0 1.5rem; }
+}
+@media (max-width: 560px) {
+  .gh-comment { grid-template-columns: 1fr; }
+  .gh-comment > .gh-avatar { display: none; }
+  .gh-timeline::before, .gh-box::before { display: none; }
+  .conversation-credit { margin-left: 0; }
+}
 
 /* ---------- Forks: submission form ---------- */
 .submit-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; padding: 1.2rem; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); max-width: 52rem; }

@@ -1,28 +1,58 @@
 ---
 layout: layouts/base.njk
 ---
+{%- set notPlanned = state == "closed" and stateReason == "not_planned" -%}
 <section class="page-head issue-head" id="about">
-  <p class="eyebrow"><a href="/issues-tracker/">Issue tracker</a> · {{ repo }} #{{ number }}</p>
-  <h1>{{ title }}</h1>
+  <p class="eyebrow"><a href="/issues-tracker/">Issue tracker</a> · {{ repo }}</p>
+  <h1>{{ title }} <span class="issue-number">#{{ number }}</span></h1>
   <p class="issue-meta">
-    <span class="state state-{{ state }}">{% if state == "closed" and stateReason == "not_planned" %}not planned{% else %}{{ state }}{% endif %}</span>
-    <span>opened by <strong>{{ author }}</strong> on {{ created | day }}</span>
-    {%- if closed %}<span>closed on {{ closed | day }}</span>{% endif %}
-    <span>{{ commentCount }} comment{% if commentCount != 1 %}s{% endif %}</span>
-    <a href="{{ url }}">Open on GitHub ↗</a>
+    <span class="state-pill state-pill-{{ 'not-planned' if notPlanned else state }}">
+      {%- if state == "open" -%}
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/></svg>Open
+      {%- elif notPlanned -%}
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 11.5l7-7" stroke="currentColor" stroke-width="1.5"/></svg>Not planned
+      {%- else -%}
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 8.2l1.9 1.9 3.7-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Closed
+      {%- endif -%}
+    </span>
+    <span><strong>{{ author }}</strong> opened this issue on {{ created | day }}{% if closed %} · closed on {{ closed | day }}{% endif %} · {{ commentCount }} comment{% if commentCount != 1 %}s{% endif %}</span>
   </p>
-  {%- if labels.length %}
-  <p class="labels">{% for label in labels %}<span class="label">{{ label }}</span>{% endfor %}</p>
-  {%- endif %}
-  {%- if notes.length %}
-  <p class="issue-notes"><span>Fork notes</span>{% for note in notes %}<a class="note{% if note.saysFixed %} note-fixed{% endif %}" href="{{ note.url }}">{{ note.fork | forkName }}{% if note.version %} {{ note.version }}{% endif %}</a>{% endfor %}</p>
-  {%- endif %}
 </section>
 
-<section class="conversation" id="conversation">
+<section class="issue-body" id="conversation">
+  <div class="gh-timeline">
 {{ content | safe }}
-  <p class="fig-note conversation-credit">
-    Copied from <a href="{{ url }}">{{ repo }} #{{ number }}</a> on GitHub, where each author keeps the rights to their words.
-    To have a comment removed from this page, <a href="{{ site.gh }}/Cell-Objects/mitosis/issues/new?title=Remove%20a%20copied%20comment">ask here</a>.
-  </p>
+    <p class="fig-note conversation-credit">
+      Copied from <a href="{{ url }}">{{ repo }} #{{ number }}</a> on GitHub, where each author keeps the rights to their words.
+      To have a comment removed from this page, <a href="{{ site.gh }}/Cell-Objects/mitosis/issues/new?title=Remove%20a%20copied%20comment">ask here</a>.
+    </p>
+  </div>
+
+  <aside class="gh-sidebar" aria-label="About this issue">
+    <div class="gh-side-block">
+      <h2>Repository</h2>
+      <p>{{ repo }}</p>
+    </div>
+    <div class="gh-side-block">
+      <h2>Labels</h2>
+      {%- if labels.length %}
+      <p class="labels">{% for label in labels %}<span class="label">{{ label }}</span>{% endfor %}</p>
+      {%- else %}
+      <p class="gh-none">None yet</p>
+      {%- endif %}
+    </div>
+    <div class="gh-side-block">
+      <h2>Fork notes</h2>
+      {%- if notes.length %}
+      <p class="gh-notes">{% for note in notes %}<a class="note{% if note.saysFixed %} note-fixed{% endif %}" href="{{ note.url }}">{{ note.fork | forkName }}{% if note.version %} {{ note.version }}{% endif %}</a>{% endfor %}</p>
+      {%- else %}
+      <p class="gh-none">None yet</p>
+      {%- endif %}
+    </div>
+    <div class="gh-side-block">
+      <h2>{{ participants.length }} participant{% if participants.length != 1 %}s{% endif %}</h2>
+      <p class="gh-participants">{% for login in participants %}<span class="gh-avatar gh-avatar-small" style="--hue: {{ login | avatarHue }}" title="{{ login }}">{{ login | avatarInitial }}</span>{% endfor %}</p>
+    </div>
+    <a class="btn gh-open" href="{{ url }}">Open on GitHub <span aria-hidden="true">↗</span></a>
+  </aside>
 </section>

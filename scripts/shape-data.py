@@ -11,6 +11,7 @@ template processing off (eleventy.config.js), because the text is written by str
 """
 import datetime
 import shutil
+import urllib.parse
 import json
 import os
 import re
@@ -46,6 +47,8 @@ def read_pages(path):
 
 
 CODE_FENCE = re.compile(r"^ {0,3}(```|~~~)")
+SETEXT = re.compile(r"^ {0,3}(=+|-+)\s*$")
+COMMENT_MARK = ":" * 12   # opens and closes a post block (eleventy.config.js renders it as a comment box)
 HEADING = re.compile(r"^( {0,3})(#{1,6})(\s|$)")
 HTML_COMMENT = re.compile(r"<!--.*?-->", re.S)
 LOOSE_TAGS = re.compile(r"</?(?:details|summary|br|p|div|sub|sup|b|i|em|strong|kbd|span|picture|source)\b[^>]*>", re.I)
@@ -60,6 +63,10 @@ def tidy_markdown(body):
         if CODE_FENCE.match(line):
             fenced = not fenced
         elif not fenced:
+            if SETEXT.match(line) and lines and lines[-1].strip():
+                lines.append("")
+            if line.lstrip().startswith(":::"):
+                line = "\\" + line.lstrip()
             line = LOOSE_TAGS.sub("", line)
             heading = HEADING.match(line)
             if heading:
@@ -86,21 +93,26 @@ def issue_page(repo, number):
     return f"/issues-tracker/{slug(repo)}/{number}/"
 
 
-def post_header(login, when, opened):
-    who = escape_inline(login or "ghost")
-    fork = FORK_MAINTAINERS.get(login)
-    role = f" (maintains {escape_inline(fork)})" if fork else ""
-    verb = "opened this issue" if opened else "commented"
-    return f"## {who}{role} {verb} on {day(when)}"
+def post_block(login, when, kind, url, issue_author, body):
+    """One post as a fenced block: its details on the opening line (URL-encoded), its Markdown inside."""
+    details = {"login": login or "ghost", "date": when or "", "kind": kind, "url": url or ""}
+    if login and login == issue_author:
+        details["author"] = "1"
+    if FORK_MAINTAINERS.get(login):
+        details["fork"] = FORK_MAINTAINERS[login]
+    return [f"{COMMENT_MARK} comment {urllib.parse.urlencode(details)}", "", body, "", COMMENT_MARK]
 
 
 def write_issue_markdown(directory, raw_issue, record, comments):
-    posts = [post_header(record["author"], record["created"], True), "", tidy_markdown(raw_issue.get("body")) or "_No description._"]
+    posts = post_block(record["author"], record["created"], "opened", record["url"], record["author"],
+                       tidy_markdown(raw_issue.get("body")) or "_No description provided._")
+    participants = [record["author"]]
     for comment in comments:
         login = (comment.get("user") or {}).get("login")
-        posts += ["", post_header(login, comment["created_at"], False), "",
-                  tidy_markdown(comment.get("body")) or "_No text._", "",
-                  f"[This comment on GitHub]({comment['html_url']})"]
+        posts += [""] + post_block(login, comment["created_at"], "commented", comment["html_url"], record["author"],
+                                   tidy_markdown(comment.get("body")) or "_No text._")
+        if login and login not in participants:
+            participants.append(login)
     front = {
         "layout": "layouts/issue.njk",
         "permalink": record["page"],
@@ -118,6 +130,7 @@ def write_issue_markdown(directory, raw_issue, record, comments):
         "url": record["url"],
         "notes": record["notes"],
         "commentCount": len(comments),
+        "participants": [login for login in participants if login],
         "sections": [{"id": "about", "label": "Issue"}, {"id": "conversation", "label": "Conversation"}],
     }
     folder = os.path.join(directory, slug(record["repo"]))

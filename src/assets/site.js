@@ -646,6 +646,7 @@ void main() {
       return new CellRenderer(canvas);
     } catch (error) {
       console.info("Fig. 1 stays a drawing:", error.message);
+      canvas.closest(".specimen")?.classList.add("no-3d");
       return null;
     }
   }

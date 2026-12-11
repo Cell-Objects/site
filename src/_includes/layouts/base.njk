@@ -12,6 +12,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <script>/* Dark unless the reader picked light with the switch, whatever the browser prefers. */ var theme = "dark"; try { theme = localStorage.getItem("theme") === "light" ? "light" : "dark"; } catch (error) {} document.documentElement.dataset.theme = theme;</script>
 <link rel="stylesheet" href="/assets/site.css?v={{ site.version }}">
+<noscript><style>.specimen > .logo { display: block; }</style></noscript>
 <script src="/assets/site.js?v={{ site.version }}" defer></script>
 </head>
 <body data-page="{{ route }}">
