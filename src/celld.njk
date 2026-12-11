@@ -28,6 +28,7 @@ sections:
     we keep what works, and we will not break an API lightly. But it is no longer a must. Where running on your
     own machines allows something better, Mitosis takes it.
   </p>
+  <div class="callout-row">
   <div class="callout">
     <p class="callout-title">First example: <code>new Function()</code> stays</p>
     <p>
@@ -37,6 +38,18 @@ sections:
       and Deno.
     </p>
     <p class="callout-cost">The trade-off: a Worker that relies on them will not run on Cloudflare unchanged.</p>
+  </div>
+  <div class="callout callout-other">
+    <p class="callout-title">Why it matters: Fastify runs inside</p>
+    <p>
+      Keeping code generation is what lets Fastify 5 run inside a Worker, unmodified: its plugin model for
+      organising an app (encapsulated plugins, decorators, hooks), its router, and its schemas. Fastify compiles
+      request validation (Ajv) and response serialisation into JavaScript functions with <code>new Function()</code>,
+      exactly what Cloudflare and Cello refuse.
+    </p>
+    <p class="callout-cost">We already run it this way: a small adapter supplies <code>node:http</code>, so one Worker
+      request becomes one Fastify request and one <code>Response</code>.</p>
+  </div>
   </div>
 </section>
 
