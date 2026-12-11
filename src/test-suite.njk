@@ -1,0 +1,85 @@
+---
+layout: layouts/base.njk
+permalink: /test-suite/
+route: test-suite
+title: "Test suite: celld's hidden tests, and a collaborative one · CellObjects"
+description: "celld's internal test suite was never published, so no copy of celld can run it. Mitosis builds a collaborative one instead: open, one test per issue, runnable on any runtime."
+keywords: ["celld tests", "celld test suite", "celld internal tests", "Durable Objects test suite", "Durable Objects conformance tests", "self-hosted Durable Objects testing", "workerd conformance", "Mitosis tests", "Cello conformance", "cellDST", "deterministic simulation testing", "celld"]
+sections:
+  - { id: about, label: "Test suite" }
+  - { id: hidden, label: "What was hidden" }
+  - { id: approach, label: "Our approach" }
+  - { id: case, label: "A test case" }
+  - { id: join, label: "Take part" }
+---
+<section class="page-head" id="about">
+  <p class="eyebrow">Test suite</p>
+  <h1>celld's test suite was hidden. We have a better idea.</h1>
+  <p class="lead">
+    celld's internal tests were never published, so no copy of celld can run them, not even Deno's own archive.
+    Mitosis is building the opposite: a test suite in the open, written together, that every fork and every
+    runtime can run.
+  </p>
+</section>
+
+<section class="figure-block" id="hidden" aria-labelledby="hidden-title">
+  <h2 class="fig-h" id="hidden-title"><span class="fig-no">01</span> What was hidden</h2>
+  <ul class="plain">
+    <li><strong>36 files that were never published.</strong> celld v0.6.3 compiles its internal tests from files outside its repository, named only by build-time variables. Deno did not publish them.</li>
+    <li><strong>Zero tests run on the public source.</strong> Built with those tests switched on, the published code does not compile; built without them, <code>cargo test</code> runs zero tests. We checked on Mitosis, which is that source renamed.</li>
+    <li><strong>The forks rebuilt their own.</strong> cellDST re-created celld's deterministic simulation tests, and Cello publishes 311 conformance cases run against Cloudflare's workerd. Good work, and each fork's own.</li>
+  </ul>
+</section>
+
+<section class="figure-block" id="approach" aria-labelledby="approach-title">
+  <h2 class="fig-h" id="approach-title"><span class="fig-no">02</span> A collaborative approach</h2>
+  <p class="lead">One suite that belongs to everyone who runs celld's model, wherever it runs. This is how it will work; it starts now.</p>
+  <div class="cards cards-four">
+    <article class="card">
+      <h3>Open by default</h3>
+      <p>Every test lives in the public repository under the Apache License 2.0. Nothing is pulled in from outside, so anyone who clones Mitosis runs every test.</p>
+    </article>
+    <article class="card">
+      <h3>One issue, one test</h3>
+      <p>Each issue in the <a href="/issues-tracker/">tracker</a> gets a test that reproduces it. Its fix lands with that test, as in <a href="/#how-changes-land">how a change lands</a>.</p>
+    </article>
+    <article class="card">
+      <h3>Any runtime</h3>
+      <p>A case is a small Worker project with the requests to send and the answers to expect. celld v0.6.3, Mitosis, Cello and cellDST can all run it, and so can Cloudflare's workerd, for comparison.</p>
+    </article>
+    <article class="card">
+      <h3>Results in the open</h3>
+      <p>Each runtime's results are published here, case by case. Where Mitosis differs from Cloudflare on purpose, the case says so, as with <a href="/celld/#direction"><code>new Function()</code></a>.</p>
+    </article>
+  </div>
+  <p class="fig-note">People review every case before it is added. AI may draft cases and run them; a person decides what a case checks and whether its expectation is right.</p>
+</section>
+
+<section class="figure-block" id="case" aria-labelledby="case-title">
+  <h2 class="fig-h" id="case-title"><span class="fig-no">03</span> What a test case looks like</h2>
+  <p class="lead">A draft of the format, open for comment. A case is a folder: the Worker, its config, and what to check.</p>
+  <pre class="code"><code>cases/websocket-attachment-before-accept/
+  wrangler.json        the Worker's config, as you would deploy it
+  index.js             the smallest Worker that shows the problem
+  case.json            the requests, and the answers to expect
+
+case.json
+{
+  "issue": "denoland/celld#329",
+  "steps": [
+    { "open": "ws://HOST/before", "send": "hello", "expect": { "message": "{\"order\":\"before\"}" } },
+    { "redeploy": true },
+    { "send": "hello", "expect": { "message": "{\"order\":\"before\"}" } }
+  ]
+}</code></pre>
+  <p class="fig-note">The example is <a href="/issues-tracker/denoland--celld/329/">celld #329</a>: a WebSocket attachment set before <code>acceptWebSocket()</code> is lost when the node adopts a new deployment.</p>
+</section>
+
+<section class="figure-block" id="join" aria-labelledby="join-title">
+  <h2 class="fig-h" id="join-title"><span class="fig-no">04</span> Take part</h2>
+  <ul class="plain">
+    <li><strong>Turn an issue into a case.</strong> Pick an issue in the <a href="/issues-tracker/">tracker</a>, write the smallest Worker that shows it, and open a pull request on <a href="{{ site.gh }}/Cell-Objects/mitosis">Mitosis</a>.</li>
+    <li><strong>Run the suite on your fork.</strong> Maintain Cello, cellDST or your own fork? Run the cases and send us the results; we publish them beside the others.</li>
+    <li><strong>Shape the format.</strong> The case format above is a draft. <a href="{{ site.gh }}/Cell-Objects/mitosis/issues/new?title=Test%20suite%3A%20">Open an issue</a> to change it before the first cases land.</li>
+  </ul>
+</section>
