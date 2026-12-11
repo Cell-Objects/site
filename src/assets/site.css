@@ -51,8 +51,10 @@
   --grid-cols: 12;
   --grid-row: 2rem;
   --grid-baseline: 0.5rem;
-  --grid-line: color-mix(in srgb, var(--acc) 24%, transparent);
-  --grid-mark: color-mix(in srgb, var(--acc) 62%, transparent);
+  /* A greyed green, quiet enough to sit behind the text */
+  --grid-tone: color-mix(in srgb, var(--acc) 40%, var(--ink));
+  --grid-line: color-mix(in srgb, var(--grid-tone) 10%, transparent);
+  --grid-mark: color-mix(in srgb, var(--grid-tone) 36%, transparent);
   --grid-ruler: 0.875rem;
   --grid-ruler-left: 1.25rem;
   --grid-left: var(--shell-left);
