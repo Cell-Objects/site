@@ -1,0 +1,68 @@
+---
+layout: layouts/base.njk
+permalink: /mitosis/
+route: mitosis
+title: "Mitosis \u00b7 CellObjects"
+description: "Mitosis is a continuation of celld v0.6.3 under the Apache License 2.0. The program is cellobjects; fixes land one at a time, tested and signed off by a person."
+sections:
+  - { id: about, label: "About" }
+  - { id: build, label: "Build it" }
+  - { id: verified, label: "Verified" }
+  - { id: move, label: "Moving from celld" }
+  - { id: next, label: "Next" }
+---
+<section class="page-head" id="about">
+  <p class="shout">Human driven</p>
+  <p class="eyebrow">Mitosis</p>
+  <h1>celld, continued. One verified fix at a time.</h1>
+  <p class="lead">
+    Mitosis starts from celld v0.6.3 exactly as Deno released it, with every earlier release in its history.
+    The program is called <code>cellobjects</code> and its settings are <code>CELLOBJECTS_*</code>. Apart from that
+    rename, nothing has changed yet: fixes land one commit at a time, each one tested and signed off by a person.
+  </p>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{ site.gh }}/Cell-Objects/mitosis">Source on GitHub</a>
+    <a class="btn" href="{{ site.gh }}/Cell-Objects/mitosis/issues">Report an issue</a>
+  </div>
+</section>
+
+<section class="figure-block" id="build" aria-labelledby="build-title">
+  <h2 class="fig-h" id="build-title"><span class="fig-no">01</span> Build it</h2>
+  <p class="lead">There are no Mitosis binaries yet. Build with stable Rust:</p>
+  <pre class="code"><code>git clone {{ site.gh }}/Cell-Objects/mitosis
+cd mitosis
+cargo build --release --locked -p cellobjects
+install -m 755 target/release/cellobjects ~/.local/bin/</code></pre>
+  <p class="fig-note">Worker projects deployed with <code>cellobjects deploy</code> need esbuild on <code>PATH</code>.</p>
+</section>
+
+<section class="figure-block" id="verified" aria-labelledby="verified-title">
+  <h2 class="fig-h" id="verified-title"><span class="fig-no">02</span> Verified on main</h2>
+  <ul class="checklist">
+    <li><strong>Builds</strong> with the workspace's locked dependencies; the compiler warnings are the same three celld v0.6.3 has.</li>
+    <li><strong>Runs a project locally:</strong> <code>cellobjects dev</code> serves the counter example, and its Durable Objects keep their state across a restart.</li>
+    <li><strong>Reads celld's data in place:</strong> a bucket written by celld v0.6.3 was served by two <code>cellobjects</code> nodes, which carried each count on from where celld left it.</li>
+    <li><strong>Routes between nodes:</strong> a request to one node for a cell that the other node owns was forwarded and answered.</li>
+  </ul>
+  <p class="fig-note">celld's own internal test suite is not in its published source, so it cannot run on Mitosis or on any other copy.</p>
+</section>
+
+<section class="figure-block" id="move" aria-labelledby="move-title">
+  <h2 class="fig-h" id="move-title"><span class="fig-no">03</span> Moving from celld</h2>
+  <ol class="steps">
+    <li>Rename every <code>CELLD_*</code> variable to <code>CELLOBJECTS_*</code>.</li>
+    <li>Stop every celld node, then start <code>cellobjects</code> on the same bucket. The bucket format has not changed. Do not mix celld and cellobjects nodes in one fleet: nodes connect to each other under the new names.</li>
+    <li>Point health checks at <code>/.well-known/cellobjects/health</code>. A request to the old path now reaches your Worker like any other request, so a check left on it can pass while the node is not ready. The overload header is now <code>x-cellobjects-overload</code>.</li>
+    <li>Configuration moves from <code>~/.config/celld</code> to <code>~/.config/cellobjects</code>. <code>cellobjects dev</code> keeps its state in <code>PROJECT/.cellobjects</code> and starts empty.</li>
+    <li>Remove the containers, Docker networks and bridges that celld created; cellobjects does not adopt them.</li>
+  </ol>
+</section>
+
+<section class="figure-block" id="next" aria-labelledby="next-title">
+  <h2 class="fig-h" id="next-title"><span class="fig-no">04</span> Next</h2>
+  <ul class="plain">
+    <li>Land the first fixes from the <a href="/issues-tracker/">tracker</a>, one commit each, through the steps on the <a href="/#how-changes-land">home page</a>.</li>
+    <li>Publish the first release with built binaries.</li>
+    <li>Make the managed control plane opt-in: <code>cellobjects connect</code> still points at celld's old address by default.</li>
+  </ul>
+</section>

@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // cellobjects.com: static pages and the JSON data they read. No Worker code.
+  // cellobjects.dev is kept for customer apps and is not served from here.
+  "name": "cellobjects-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "cellobjects.com", "custom_domain": true },
+    { "pattern": "www.cellobjects.com", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,104 @@
+---
+layout: layouts/base.njk
+permalink: /
+route: home
+title: "CellObjects: a tracking & development platform for Durable Objects"
+description: "Every celld issue, every fork and Mitosis, the maintained continuation, in one place. Human supervised, verified and tested."
+sections:
+  - { id: overview, label: "Overview" }
+  - { id: what, label: "What it does" }
+  - { id: today, label: "celld today" }
+  - { id: how-changes-land, label: "How changes land" }
+  - { id: runtime, label: "What Mitosis runs" }
+  - { id: get-started, label: "Get started" }
+---
+<section class="hero" id="overview">
+  <div class="hero-head">
+    <p class="eyebrow">Self-hosted Durable Objects · after celld</p>
+    <h1>A tracking &amp; development platform for Durable&nbsp;Objects.</h1>
+  </div>
+  <div class="hero-text">
+    <p class="hero-sub"><span class="stamp">Human supervised</span> <span class="stamp">Verified</span> <span class="stamp">Tested</span></p>
+    <p class="hero-body">
+      celld, the self-hosted Durable Objects runtime, was archived on 10&nbsp;December&nbsp;2026 and its source
+      removed. CellObjects keeps what is left in one place: every issue tracked, every fork visible, and
+      <a href="/mitosis/">Mitosis</a>, a continuation in which a person reviews and tests each change before it lands.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/issues-tracker/">Open the issue tracker</a>
+      <a class="btn" href="/mitosis/">Get Mitosis</a>
+    </div>
+  </div>
+  <figure class="hero-figure">
+    <div class="specimen">
+      <canvas class="cell3d" data-cell3d aria-hidden="true"></canvas>
+      <span class="specimen-corner" aria-hidden="true"></span>
+      {% include "partials/logo.svg" %}
+    </div>
+    <figcaption><span class="fig-no">Fig. 1</span> A cell dividing, rendered live: one runtime becoming many. Drag to turn it.</figcaption>
+  </figure>
+</section>
+
+<section class="points" id="what" aria-label="What CellObjects does">
+  <article class="point">
+    <h2><span class="point-no">01</span> Every issue, in one place</h2>
+    <p>The <span data-stat="upstreamIssues">{{ meta.upstreamIssues | num }}</span> issues filed on celld before it closed, and the issues of
+      every fork that takes them. Where a fork maintainer says an issue is fixed, the tracker links to it.</p>
+    <a class="more" href="/issues-tracker/">Issue tracker →</a>
+  </article>
+  <article class="point">
+    <h2><span class="point-no">02</span> Every fork, visible</h2>
+    <p>All <span data-stat="forks">{{ meta.forks | num }}</span> forks of celld, with the ones that carry their own commits first, and the
+      last thing each of them changed.</p>
+    <a class="more" href="/librecelld/">Forks →</a>
+  </article>
+  <article class="point">
+    <h2><span class="point-no">03</span> Mitosis, verified</h2>
+    <p>A continuation of celld v0.6.3 under the Apache License 2.0. One fix per commit; each one built, tested
+      against a real bucket and signed off by a person.</p>
+    <a class="more" href="/mitosis/">Mitosis →</a>
+  </article>
+</section>
+
+<section class="figure-block" id="today" aria-labelledby="today-title">
+  <h2 class="fig-h" id="today-title"><span class="fig-no">Fig. 2</span> celld today</h2>
+  <dl class="readout">
+    <div><dt>Issues filed on celld</dt><dd data-stat="upstreamIssues">{{ meta.upstreamIssues | num }}</dd></div>
+    <div><dt>Still open</dt><dd data-stat="upstreamOpen">{{ meta.upstreamOpen | num }}</dd></div>
+    <div><dt>With a fork maintainer's note</dt><dd data-stat="upstreamWithForkNotes">{{ meta.upstreamWithForkNotes | num }}</dd></div>
+    <div><dt>Forks</dt><dd data-stat="forks">{{ meta.forks | num }}</dd></div>
+    <div><dt>Forks with their own commits</dt><dd data-stat="forksWithOwnCommits">{{ meta.forksWithOwnCommits | num }}</dd></div>
+    <div><dt>Issues filed on forks</dt><dd data-stat="forkIssues">{{ meta.forkIssues | num }}</dd></div>
+  </dl>
+  <p class="fig-note">Read from GitHub on <time data-stat="generated">{{ meta.generated | day }}</time>.</p>
+</section>
+
+<section class="figure-block" id="how-changes-land" aria-labelledby="how-changes-land-title">
+  <h2 class="fig-h" id="how-changes-land-title"><span class="fig-no">Fig. 3</span> How a change lands in Mitosis</h2>
+  <ol class="pipeline">
+    <li><strong>Tracked</strong><span>An issue in the tracker, linked to the celld issue or fork it came from.</span></li>
+    <li><strong>Reproduced</strong><span>A failing test or a written reproduction, before anything is fixed.</span></li>
+    <li><strong>Fixed</strong><span>One commit, one fix, with its reason in the message.</span></li>
+    <li><strong>Tested</strong><span>Built, run, and run against a real bucket, including data that celld wrote.</span></li>
+    <li><strong>Verified</strong><span>A person reads the change and the test results and signs off.</span></li>
+  </ol>
+</section>
+
+<section class="figure-block how" id="runtime" aria-labelledby="runtime-title">
+  <h2 class="fig-h" id="runtime-title"><span class="fig-no">Fig. 4</span> What Mitosis runs</h2>
+  <p class="lead">
+    The same model celld had: a Cloudflare Workers application on your own machines. Durable Objects, KV,
+    Queues, D1 and Workflows keep their state in cells, each with its own SQLite database. The nodes that
+    share one bucket are a fleet, and the bucket you own holds the long-term state.
+  </p>
+  <p class="equation">mitosis = celld v0.6.3 + fixes that a person has verified</p>
+</section>
+
+<section class="closing" id="get-started">
+  <h2>Found a bug in celld or a fork?</h2>
+  <p>Check the tracker first: someone may already have fixed it.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="/issues-tracker/">Search the tracker</a>
+    <a class="btn" href="/community/">Join the community</a>
+  </div>
+</section>

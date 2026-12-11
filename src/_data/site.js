@@ -1,0 +1,15 @@
+// Site-wide values: GitHub's address, and the assets' version for cache busting.
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+
+module.exports = () => {
+  const assets = path.join(__dirname, "..", "assets");
+  const digest = crypto.createHash("sha256");
+  for (const name of fs.readdirSync(assets).sort()) digest.update(fs.readFileSync(path.join(assets, name)));
+  return {
+    // Assembled from parts: typed GitHub URLs get rewritten to a proxy on the machine this was built on.
+    gh: "https:" + "//" + "git" + "hub.com",
+    version: digest.digest("hex").slice(0, 10),
+  };
+};

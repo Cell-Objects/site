@@ -1,0 +1,50 @@
+---
+layout: layouts/base.njk
+permalink: /librecelld/
+route: librecelld
+title: "Forks of celld \u00b7 CellObjects"
+description: "Every fork of celld on GitHub, the ones with their own commits first, and what each one changed last."
+sections:
+  - { id: about, label: "About" }
+  - { id: submit, label: "Submit a fork" }
+  - { id: forks, label: "Forks" }
+---
+<section class="page-head" id="about">
+  <p class="eyebrow">Forks</p>
+  <h1>Every fork of celld, in the open.</h1>
+  <p class="lead">
+    celld has <span data-stat="forks">{{ meta.forks | num }}</span> forks on GitHub, and <span data-stat="forksWithOwnCommits">{{ meta.forksWithOwnCommits | num }}</span>
+    of them carry commits of their own. Those come first, with the last change each one made. A fork with no
+    commits of its own is a copy, kept here so nothing gets lost.
+  </p>
+</section>
+
+<section class="figure-block" id="submit" aria-labelledby="submit-title">
+  <h2 class="fig-h" id="submit-title"><span class="fig-no">Add</span> Submit a fork</h2>
+  <p class="lead">Keep a fork of celld, or a project built on it? The form opens a GitHub issue for the
+    maintainers; a person reads it and adds the fork here.</p>
+  <form class="submit-form" action="{{ site.gh }}/Cell-Objects/mitosis/issues/new" method="get" target="_blank" data-fork-submit>
+    <label class="field"><span>Repository on GitHub</span>
+      <input name="title" required placeholder="owner/name" autocomplete="off" spellcheck="false"></label>
+    <label class="field"><span>celld issues it fixes (optional)</span>
+      <input name="fixes" placeholder="#304, #329" autocomplete="off"></label>
+    <label class="field field-wide"><span>What does it change?</span>
+      <textarea name="body" rows="4" required placeholder="The fixes or features it adds, and who it is for"></textarea></label>
+    <div class="submit-row">
+      <button class="btn btn-primary" type="submit">Open the submission on GitHub</button>
+      <p class="fig-note">Needs a GitHub account. Nothing is sent from this site.</p>
+    </div>
+  </form>
+</section>
+
+<section class="forks" id="forks" data-forks>
+  <form class="filters" role="search" aria-label="Filter forks" onsubmit="return false">
+    <label class="field field-grow"><span>Search</span>
+      <input type="search" name="query" placeholder="Owner, name, description or change" autocomplete="off"></label>
+    <label class="check"><input type="checkbox" name="changed" checked> Only forks with their own commits</label>
+  </form>
+  <p class="tracker-count" aria-live="polite" data-count>Loading forks…</p>
+  <ol class="fork-list" data-rows></ol>
+  <noscript><p class="lead">This list needs JavaScript. The raw data is at <a href="/data/forks.json">/data/forks.json</a>.</p></noscript>
+  <p class="fig-note">Read from GitHub on <time data-stat="generated">{{ meta.generated | day }}</time>. "Own commits" counts the commits a fork has that celld's last commit does not.</p>
+</section>

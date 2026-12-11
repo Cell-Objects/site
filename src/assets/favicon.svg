@@ -1,0 +1,8 @@
+<svg viewBox="0 0 72 48" xmlns="http://www.w3.org/2000/svg">
+  <style>g{color:#10803f}@media (prefers-color-scheme:dark){g{color:#3fc472}}</style>
+  <g>
+    <path d="M36 12.2C33 7.4 28.6 5 24 5C13.5 5 6 13.5 6 24S13.5 43 24 43C28.6 43 33 40.6 36 35.8C39 40.6 43.4 43 48 43C58.5 43 66 34.5 66 24S58.5 5 48 5C43.4 5 39 7.4 36 12.2Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/>
+    <ellipse cx="17.5" cy="24" rx="5.2" ry="7.6" fill="currentColor"/>
+    <ellipse cx="54.5" cy="24" rx="5.2" ry="7.6" fill="currentColor"/>
+  </g>
+</svg>

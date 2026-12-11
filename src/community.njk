@@ -1,0 +1,61 @@
+---
+layout: layouts/base.njk
+permalink: /community/
+route: community
+title: "Community \u00b7 CellObjects"
+description: "Where the people keeping celld alive meet, how to help, and the other forks that are maintained."
+sections:
+  - { id: about, label: "About" }
+  - { id: take-part, label: "Take part" }
+  - { id: where, label: "Conversation" }
+  - { id: others, label: "Other forks" }
+---
+<section class="page-head" id="about">
+  <p class="eyebrow">Community</p>
+  <h1>The people keeping celld alive.</h1>
+  <p class="lead">
+    When celld was archived, several people were already running it and fixing it on their own. CellObjects
+    tries to keep that work in one place, so a fix found in one fork can reach the others.
+  </p>
+</section>
+
+<section class="cards" id="take-part" aria-label="Ways to take part">
+  <article class="card">
+    <h2>Report a bug</h2>
+    <p>Search the <a href="/issues-tracker/">tracker</a> first. If the bug is new, open an issue on Mitosis with the
+      smallest Worker that shows it.</p>
+    <a class="more" href="{{ site.gh }}/Cell-Objects/mitosis/issues/new">Open an issue →</a>
+  </article>
+  <article class="card">
+    <h2>Send a fix</h2>
+    <p>One fix per pull request, with a test or a written reproduction. A person reviews every change before it
+      lands; see how a change lands on the <a href="/#how-changes-land">home page</a>.</p>
+    <a class="more" href="{{ site.gh }}/Cell-Objects/mitosis/pulls">Pull requests →</a>
+  </article>
+  <article class="card">
+    <h2>List your fork</h2>
+    <p>Every fork of celld on GitHub is already on the <a href="/librecelld/">forks page</a>. If yours lives
+      somewhere else, or you want your notes on celld issues tracked, open an issue on the organization.</p>
+    <a class="more" href="{{ site.gh }}/Cell-Objects">Cell-Objects on GitHub →</a>
+  </article>
+</section>
+
+<section class="figure-block" id="where" aria-labelledby="where-title">
+  <h2 class="fig-h" id="where-title"><span class="fig-no">01</span> Where the conversation is</h2>
+  <ul class="plain">
+    <li><a href="{{ site.gh }}/denoland/celld/issues/320">Status of the project and its future</a>, the celld issue where users
+      and fork maintainers met after the archive. It is read-only now.</li>
+    <li><a href="{{ site.gh }}/Cell-Objects/mitosis/issues">Mitosis issues</a>, for bugs and fixes in the continuation.</li>
+  </ul>
+</section>
+
+<section class="figure-block" id="others" aria-labelledby="others-title">
+  <h2 class="fig-h" id="others-title"><span class="fig-no">02</span> Other maintained forks</h2>
+  <p class="lead">These forks ship fixes of their own. They are independent projects; listing them here does not mean
+    their maintainers take part in CellObjects.</p>
+  <ul class="plain">
+    <li><a href="{{ site.gh }}/ryuzcorp/cello">Cello</a> by ryuzcorp: a continuation that reads celld-written buckets in place.</li>
+    <li><a href="{{ site.gh }}/meln1k/cellDST">cellDST</a> by meln1k: a fork with extra fixes, V8 patches and rebuilt deterministic simulation tests.</li>
+  </ul>
+  <p class="fig-note">The full list, with each fork's latest change, is on the <a href="/librecelld/">forks page</a>.</p>
+</section>

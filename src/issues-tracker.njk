@@ -1,0 +1,40 @@
+---
+layout: layouts/base.njk
+permalink: /issues-tracker/
+route: issues-tracker
+title: "Issue tracker \u00b7 CellObjects"
+description: "Every issue filed on celld, and on the forks that take issues, with notes from fork maintainers on what is fixed where."
+sections:
+  - { id: about, label: "About" }
+  - { id: issues, label: "Issues" }
+---
+<section class="page-head" id="about">
+  <p class="eyebrow">Issue tracker</p>
+  <h1>Every celld issue, and where it stands.</h1>
+  <p class="lead">
+    The issues filed on celld before it was archived, and the issues of every fork that takes them. celld's
+    own tracker is read-only now. When a fork maintainer left a note on an issue, the note column links to it,
+    so you can see who says it is fixed and in which version.
+  </p>
+</section>
+
+<section class="tracker" id="issues" data-tracker>
+  <form class="filters" role="search" aria-label="Filter issues" onsubmit="return false">
+    <label class="field field-grow"><span>Search</span>
+      <input type="search" name="query" placeholder="Title, number or author" autocomplete="off"></label>
+    <label class="field"><span>State</span>
+      <select name="state"><option value="all">All</option><option value="open" selected>Open</option><option value="closed">Closed</option></select></label>
+    <label class="field"><span>Repository</span>
+      <select name="repo"><option value="all">All</option></select></label>
+    <label class="check"><input type="checkbox" name="noted"> Only with a fork's note</label>
+  </form>
+  <p class="tracker-count" aria-live="polite" data-count>Loading issues…</p>
+  <div class="table-wrap">
+    <table class="issues">
+      <thead><tr><th scope="col">#</th><th scope="col">Issue</th><th scope="col">Repository</th><th scope="col">State</th><th scope="col">Opened</th><th scope="col">Fork notes</th></tr></thead>
+      <tbody data-rows></tbody>
+    </table>
+  </div>
+  <noscript><p class="lead">The tracker needs JavaScript. The raw data is at <a href="/data/issues.json">/data/issues.json</a>.</p></noscript>
+  <p class="fig-note">Read from GitHub on <time data-stat="generated">{{ meta.generated | day }}</time>. Notes are links to comments by fork maintainers; CellObjects has not verified them unless Mitosis says so.</p>
+</section>
