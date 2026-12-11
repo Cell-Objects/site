@@ -55,6 +55,7 @@ install -m 755 target/release/cellobjects ~/.local/bin/</code></pre>
     <li>Point health checks at <code>/.well-known/cellobjects/health</code>. A request to the old path now reaches your Worker like any other request, so a check left on it can pass while the node is not ready. The overload header is now <code>x-cellobjects-overload</code>.</li>
     <li>Configuration moves from <code>~/.config/celld</code> to <code>~/.config/cellobjects</code>. <code>cellobjects dev</code> keeps its state in <code>PROJECT/.cellobjects</code> and starts empty.</li>
     <li>Remove the containers, Docker networks and bridges that celld created; cellobjects does not adopt them.</li>
+    <li><code>cellobjects connect</code> has no default control plane: give one with <code>--control-url</code> or <code>CELLOBJECTS_CONTROL_URL</code>.</li>
   </ol>
 </section>
 
@@ -63,6 +64,5 @@ install -m 755 target/release/cellobjects ~/.local/bin/</code></pre>
   <ul class="plain">
     <li>Land the first fixes from the <a href="/issues-tracker/">tracker</a>, one commit each, through the steps on the <a href="/#how-changes-land">home page</a>.</li>
     <li>Publish the first release with built binaries.</li>
-    <li>Make the managed control plane opt-in: <code>cellobjects connect</code> still points at celld's old address by default.</li>
   </ul>
 </section>

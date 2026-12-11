@@ -64,10 +64,10 @@
 :root:not([data-theme="light"]) .theme-moon, :root[data-theme="light"] .theme-sun { display: none; }
 
 * { box-sizing: border-box; }
-/* Type that grows with the screen: 16px up to a 1280px-wide window, 20px at 1920px, 24px at 2560px, at most
-   26px. Every size on the site is in rem, so text, columns and spacing scale together; it stays relative
+/* Type that grows with the screen, a touch gently: 16px up to a 1440px-wide window, about 18px at 1920px,
+   about 22px at 2560px, at most 24px. Every size on the site is in rem, so text, columns and spacing scale together; it stays relative
    to the browser's own font setting, so the reader's zoom still works. */
-html { font-size: clamp(100%, 0.625vw + 0.5rem, 162.5%); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 1.5rem; scroll-behavior: smooth; }
+html { font-size: clamp(100%, 0.5vw + 0.55rem, 150%); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 1.5rem; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; position: relative; background: var(--paper); color: var(--ink); font: 400 var(--t-md)/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: var(--acc-text); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
