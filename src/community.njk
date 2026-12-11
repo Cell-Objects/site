@@ -7,13 +7,21 @@ description: "Where people keeping celld alive meet: report celld bugs, send fix
 keywords: ["celld community", "celld maintainers", "contribute to celld", "celld fork maintainers", "Cello", "cellDST", "Mitosis", "celld"]
 sections:
   - { id: about, label: "About" }
+  - { id: chat, label: "Chat" }
   - { id: take-part, label: "Take part" }
   - { id: where, label: "Conversation" }
   - { id: others, label: "Other forks" }
 ---
-<section class="page-head" id="about">
+<section class="page-head chat-head" id="about">
   <p class="eyebrow">Community</p>
   <h1>The people keeping celld alive.</h1>
+</section>
+
+<section class="chat-block" id="chat" aria-label="Community chat">
+  <iframe class="chat-frame" src="https://chat.cellobjects.com/" title="CellObjects community chat"
+    allow="clipboard-write"></iframe>
+  <p class="fig-note">Write straight in: you join as a guest when the chat opens, and you can change your name in its top bar.
+    Prefer a full window? <a href="https://chat.cellobjects.com/">Open the chat on its own</a>.</p>
   <p class="lead">
     When celld was archived, several people were already running it and fixing it on their own. CellObjects
     tries to keep that work in one place, so a fix found in one fork can reach the others.
@@ -44,8 +52,8 @@ sections:
 <section class="figure-block" id="where" aria-labelledby="where-title">
   <h2 class="fig-h" id="where-title"><span class="fig-no">01</span> Where the conversation is</h2>
   <ul class="plain">
-    <li><a href="https://chat.cellobjects.com/">Community chat</a>, a public room you can join from the browser as a guest:
-      pick a name, read along and reply. No account needed.</li>
+    <li><a href="#chat">Community chat</a>, the public room above: read along and reply as a guest, no account needed.
+      It also opens on its own at <a href="https://chat.cellobjects.com/">chat.cellobjects.com</a>.</li>
     <li><a href="{{ site.gh }}/denoland/celld/issues/320">Status of the project and its future</a>, the celld issue where users
       and fork maintainers met after the archive. It is read-only now.</li>
     <li><a href="{{ site.gh }}/Cell-Objects/mitosis/issues">Mitosis issues</a>, for bugs and fixes in the continuation.</li>

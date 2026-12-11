@@ -317,6 +317,16 @@ body::after {
 /* ---------- Inner pages ---------- */
 .page-head { padding-top: clamp(2.5rem, 6vw, 4.5rem); padding-bottom: 1.5rem; }
 .page-head h1 { font-size: clamp(2.5rem, 6vw, 3.5rem); font-weight: 800; letter-spacing: -0.035em; max-width: 24ch; margin-bottom: 1rem; }
+/* The community page opens on its chat (chat.cellobjects.com in a frame): the title, then the chat filling what is left
+   of the first screen, so its message box shows without scrolling. --chat-top is where the frame starts (site.js
+   ChatFrame); never shorter than a readable conversation, never taller than one needs. The frame's own page is dark
+   until it loads, so its box is too. */
+.page-head.chat-head { padding-bottom: 0.25rem; }
+.chat-block { padding-bottom: clamp(1rem, 3vw, 2rem); }
+.chat-frame { display: block; width: 100%; height: clamp(26rem, calc(100svh - var(--chat-top, 20rem) - 1.25rem), 46rem);
+  border: 1px solid var(--rule-strong); border-radius: var(--radius); background: #0d0f12; color-scheme: dark; }
+.chat-block .fig-note { margin-top: 0.75rem; }
+.chat-block .lead { margin-top: 1.75rem; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding-bottom: 1rem; }
 .checklist, .plain, .steps { max-width: var(--measure); padding-left: 1.2rem; color: var(--ink-soft); font-size: var(--t-lg); line-height: 1.5; }
 .checklist { list-style: none; padding-left: 0; }

@@ -230,6 +230,24 @@ class LayoutGrid {
   }
 }
 
+class ChatFrame {
+  // The community chat (chat.cellobjects.com in a frame) fills what is left of the first screen below
+  // it, so its message box shows without scrolling: the stylesheet sizes it from --chat-top, where the
+  // frame starts on the page, kept up as the window and the type scale change what sits above it.
+  constructor(frame) {
+    this.frame = frame;
+    const fit = () => this.fit();
+    window.addEventListener("resize", fit, { passive: true });
+    new ResizeObserver(fit).observe(document.documentElement);
+    this.fit();
+  }
+
+  fit() {
+    const top = Math.round(this.frame.getBoundingClientRect().top + window.scrollY);
+    if (this.frame.style.getPropertyValue("--chat-top") !== `${top}px`) this.frame.style.setProperty("--chat-top", `${top}px`);
+  }
+}
+
 class LiveStats {
   // [data-stat] elements: the build wrote the numbers in; this refreshes them from meta.json.
   async refresh() {
@@ -819,6 +837,7 @@ class Site {
     document.querySelectorAll("[data-tracker]").forEach((section) => new IssueTracker(section).start());
     document.querySelectorAll("[data-forks]").forEach((section) => new ForkDirectory(section).start());
     document.querySelectorAll("[data-fork-submit]").forEach((form) => new ForkSubmission(form));
+    document.querySelectorAll("iframe.chat-frame").forEach((frame) => new ChatFrame(frame));
   }
 }
 
