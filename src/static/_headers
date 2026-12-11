@@ -1,0 +1,4 @@
+# Matrix clients look up the homeserver for "cellobjects.com" here, from any origin.
+/.well-known/matrix/*
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json

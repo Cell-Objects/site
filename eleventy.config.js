@@ -64,6 +64,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.setLibrary("md", markdown);
 
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets", "src/data": "data" });
+  // Matrix discovery for the community chat (chat.cellobjects.com), and its headers.
+  eleventyConfig.addPassthroughCopy({ "src/well-known": ".well-known", "src/static/_headers": "_headers" });
   eleventyConfig.addWatchTarget("src/assets/");
 
   eleventyConfig.addFilter("num", (value) => (typeof value === "number" ? value.toLocaleString("en") : value ?? "…"));
