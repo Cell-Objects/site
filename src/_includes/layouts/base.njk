@@ -17,6 +17,7 @@
 <body data-page="{{ route }}">
 <a class="skip" href="#main">Skip to content</a>
 {% include "partials/header.njk" %}
+<p class="page-updated page-updated-pill">Page updated <time datetime="{{ updatedAt }}">{{ updatedAt | stamp }}</time></p>
 <div class="shell-page">
 <main id="main">
 {{ content | safe }}

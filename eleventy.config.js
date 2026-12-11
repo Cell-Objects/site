@@ -68,6 +68,12 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addFilter("num", (value) => (typeof value === "number" ? value.toLocaleString("en") : value ?? "…"));
   eleventyConfig.addFilter("day", formatDay);
+  eleventyConfig.addFilter("stamp", (isoText) => {
+    const date = isoText ? new Date(isoText) : null;
+    if (!date || Number.isNaN(date.getTime())) return "";
+    const time = date.toISOString().slice(11, 16);
+    return `${dayFormat.format(date)}, ${time} UTC`;
+  });
   eleventyConfig.addFilter("avatarHue", avatarHue);
   eleventyConfig.addFilter("avatarInitial", avatarInitial);
   eleventyConfig.addFilter("pad2", (number) => String(number).padStart(2, "0"));
