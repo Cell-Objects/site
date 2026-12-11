@@ -1,0 +1,145 @@
+---
+layout: layouts/base.njk
+permalink: /celld/
+route: celld
+title: "celld, and the new direction · CellObjects"
+description: "celld was Deno Land's self-hosted Durable Objects runtime. Mitosis continues it in a new direction: compatibility with Cloudflare is kept where it can be, but it is no longer a must. A comparison with Cloudflare Durable Objects and Cello."
+sections:
+  - { id: about, label: "celld" }
+  - { id: direction, label: "New direction" }
+  - { id: compare, label: "Compared" }
+  - { id: stays, label: "What stays" }
+---
+<section class="page-head" id="about">
+  <p class="eyebrow">The runtime this started from</p>
+  <h1>celld</h1>
+  <p class="lead">
+    celld was Deno Land's self-hosted, distributed Durable Objects runtime: a Cloudflare Workers application on
+    your own machines, with its state in a bucket you own. Deno released it under the Apache License 2.0, then
+    archived it on 10&nbsp;December&nbsp;2026 and removed its source. <a href="/mitosis/">Mitosis</a> continues it.
+  </p>
+  <p class="fig-note">celld is a project of Deno Land Inc. This page is not affiliated with Deno or with Cloudflare.</p>
+</section>
+
+<section class="figure-block" id="direction" aria-labelledby="direction-title">
+  <h2 class="fig-h" id="direction-title"><span class="fig-no">01</span> A new direction</h2>
+  <p class="lead">
+    Mitosis is not a copy of Cloudflare. Compatibility with Cloudflare Workers and Durable Objects stays a goal:
+    we keep what works, and we will not break an API lightly. But it is no longer a must. Where running on your
+    own machines allows something better, Mitosis takes it.
+  </p>
+  <div class="callout">
+    <p class="callout-title">First example: <code>new Function()</code> stays</p>
+    <p>
+      <code>eval()</code>, <code>new Function()</code> and compiling WebAssembly from bytes keep working in Mitosis.
+      Cloudflare blocks all three, and so does Cello, to match Cloudflare exactly. On your own machines you decide
+      what code runs, and libraries that compile templates, schemas or queries at runtime work as they do in Node
+      and Deno.
+    </p>
+    <p class="callout-cost">The trade-off: a Worker that relies on them will not run on Cloudflare unchanged.</p>
+  </div>
+</section>
+
+<section class="figure-block" id="compare" aria-labelledby="compare-title">
+  <h2 class="fig-h" id="compare-title"><span class="fig-no">02</span> Compared</h2>
+  <div class="matrix-wrap">
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th scope="col"><span class="visually-hidden">Aspect</span></th>
+          <th scope="col">Cloudflare Durable&nbsp;Objects</th>
+          <th scope="col">celld v0.6.3</th>
+          <th scope="col"><a href="{{ site.gh }}/ryuzcorp/cello">Cello</a></th>
+          <th scope="col" class="ours"><a href="/mitosis/">Mitosis</a></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Runs on</th>
+          <td>Cloudflare's network</td>
+          <td>Your machines</td>
+          <td>Your Linux fleet (amd64, arm64)</td>
+          <td class="ours">Your machines</td>
+        </tr>
+        <tr>
+          <th scope="row">State</th>
+          <td>An active product</td>
+          <td>Archived; no more releases</td>
+          <td>Maintained; latest release v0.3.9, 10&nbsp;Dec&nbsp;2026</td>
+          <td class="ours">New: celld v0.6.3, renamed; fixes to come</td>
+        </tr>
+        <tr>
+          <th scope="row">Source</th>
+          <td>A hosted service</td>
+          <td>Apache-2.0; removed from GitHub on 10&nbsp;Dec&nbsp;2026</td>
+          <td>Apache-2.0</td>
+          <td class="ours">Apache-2.0</td>
+        </tr>
+        <tr>
+          <th scope="row">Built from</th>
+          <td>—</td>
+          <td>—</td>
+          <td>celld, plus 136 patches</td>
+          <td class="ours">celld v0.6.3, with every earlier release in its history</td>
+        </tr>
+        <tr>
+          <th scope="row">Where state lives</th>
+          <td>Cloudflare's storage</td>
+          <td>Your S3-compatible, Google Cloud Storage or Azure bucket</td>
+          <td>Your S3, R2, Tigris, Google Cloud Storage or Azure bucket</td>
+          <td class="ours">Your S3-compatible, Google Cloud Storage or Azure bucket</td>
+        </tr>
+        <tr>
+          <th scope="row">Reads buckets celld wrote</th>
+          <td>—</td>
+          <td>—</td>
+          <td><span class="mark mark-yes">Yes</span></td>
+          <td class="ours"><span class="mark mark-yes">Yes</span><small>Tested with two nodes on one bucket</small></td>
+        </tr>
+        <tr>
+          <th scope="row">Cloudflare compatibility</th>
+          <td>The reference</td>
+          <td>Its aim: run your Cloudflare app unchanged</td>
+          <td>Its aim: parity, with 311 of 311 conformance cases passing against Cloudflare's workerd</td>
+          <td class="ours">Kept where it can be; not a must</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>eval()</code> and <code>new Function()</code></th>
+          <td><span class="mark mark-no">Blocked</span></td>
+          <td><span class="mark mark-yes">Allowed</span></td>
+          <td><span class="mark mark-no">Blocked</span><small>Throws EvalError</small></td>
+          <td class="ours"><span class="mark mark-yes">Allowed</span><small>Tested: <code>new Function("a", "b", "return a + b")(2, 3)</code> returns 5</small></td>
+        </tr>
+        <tr>
+          <th scope="row">WebAssembly compiled from bytes</th>
+          <td><span class="mark mark-no">Blocked</span></td>
+          <td><span class="mark mark-yes">Allowed</span></td>
+          <td><span class="mark mark-no">Blocked</span><small>Throws CompileError</small></td>
+          <td class="ours"><span class="mark mark-yes">Allowed</span><small>Tested</small></td>
+        </tr>
+        <tr>
+          <th scope="row">Program and settings</th>
+          <td>—</td>
+          <td><code>celld</code>, <code>CELLD_*</code></td>
+          <td><code>cello</code>, <code>CELLO_*</code></td>
+          <td class="ours"><code>cellobjects</code>, <code>CELLOBJECTS_*</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fig-note">
+    Read on 11&nbsp;December&nbsp;2026. Cloudflare: its Workers runtime documentation. Cello: its README and its
+    Cloudflare compatibility reference. celld and Mitosis run the same runtime code (Mitosis renamed it and changed
+    nothing else); the eval and WebAssembly results were measured on Mitosis.
+  </p>
+</section>
+
+<section class="figure-block" id="stays" aria-labelledby="stays-title">
+  <h2 class="fig-h" id="stays-title"><span class="fig-no">03</span> What stays the same</h2>
+  <ul class="checklist">
+    <li><strong>The programming model:</strong> Workers, Durable Objects, KV, Queues, D1, R2, Workflows, Cron Triggers and static assets, deployed from the <code>wrangler.json</code> you already have.</li>
+    <li><strong>Your data:</strong> Mitosis reads the buckets celld wrote, in place.</li>
+    <li><strong>The license:</strong> Apache 2.0, with Deno's copyright and NOTICE kept.</li>
+    <li><strong>How changes land:</strong> one fix per commit, each one tested and signed off by a person, tracked in the <a href="/issues-tracker/">issue tracker</a>.</li>
+  </ul>
+</section>

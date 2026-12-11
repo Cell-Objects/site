@@ -429,8 +429,7 @@ class CellRenderer {
   // the furrow, fibres and speckle on its skin, and in each half one chromosome, coral or teal glass with
   // its DNA's double helix glowing inside. Every 16 seconds it divides: the halves pull apart into two
   // cells and the chromosomes travel to their far sides; while still one cell, electrical arcs crackle
-  // between the chromosomes. Seen from the side, rocking gently; drag to turn it. Without WebGL, the SVG
-  // logo stays.
+  // between the chromosomes. Seen from the side, rocking gently; drag to turn it. Without WebGL the panel stays black.
   static VERTEX = "attribute vec2 position; void main() { gl_Position = vec4(position, 0.0, 1.0); }";
 
   static FRAGMENT = `
@@ -646,7 +645,6 @@ void main() {
       return new CellRenderer(canvas);
     } catch (error) {
       console.info("Fig. 1 stays a drawing:", error.message);
-      canvas.closest(".specimen")?.classList.add("no-3d");
       return null;
     }
   }
@@ -675,7 +673,6 @@ void main() {
     this.lastFrame = 0;
     this.readColors();
     this.resize();
-    this.figure?.classList.add("is-3d");
 
     new ResizeObserver(() => { this.resize(); this.requestDraw(); }).observe(canvas);
     new MutationObserver(() => { this.readColors(); this.requestDraw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });

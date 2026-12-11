@@ -278,14 +278,8 @@ body::after {
 }
 .cell3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
 .cell3d:active { cursor: grabbing; }
-/* The drawing is only a fallback: hidden while the 3D cell loads, shown when WebGL or JavaScript is missing. */
-.specimen > .logo { display: none; }
-.specimen.no-3d > .logo { display: block; }
-.specimen .logo { width: 72%; height: auto; color: var(--acc); filter: drop-shadow(0 0 14px var(--acc-glow)) drop-shadow(0 0 3px var(--acc-glow)); animation: breathe 6s ease-in-out infinite; }
 .specimen-corner { position: absolute; inset: 14px; border: 1px dashed var(--rule-strong); border-radius: 10px; pointer-events: none; }
 .hero-figure figcaption { font-size: var(--t-sm); color: var(--ink-faint); margin-top: 0.75rem; display: flex; gap: 0.6rem; align-items: baseline; }
-@keyframes breathe { 50% { filter: drop-shadow(0 0 22px var(--acc-glow)) drop-shadow(0 0 5px var(--acc-glow)); transform: scale(1.012); } }
-@media (prefers-reduced-motion: reduce) { .specimen .logo { animation: none; } }
 
 .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding-bottom: clamp(2.5rem, 6vw, 4rem); }
 .point, .card { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.4rem 1.4rem 1.2rem; display: flex; flex-direction: column; }
@@ -473,3 +467,27 @@ body::after {
 .submit-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; }
 .submit-row .fig-note { margin: 0; }
 @media (max-width: 640px) { .submit-form { grid-template-columns: 1fr; } }
+
+/* ---------- celld: the new direction and the comparison ---------- */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.callout { max-width: var(--measure); margin-top: 1.4rem; padding: 1.2rem 1.4rem; border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); border-left: 4px solid var(--acc); border-radius: var(--radius); background: var(--acc-tint); }
+.callout p { margin: 0.5rem 0 0; color: var(--ink-soft); font-size: var(--t-lg); line-height: 1.5; }
+.callout .callout-title { margin: 0; color: var(--ink); font-weight: 700; font-size: var(--t-xl); }
+.callout .callout-cost { font-size: var(--t-md); color: var(--ink-faint); }
+.matrix-wrap { overflow-x: auto; border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--panel); }
+.matrix { width: 100%; min-width: 44rem; table-layout: fixed; border-collapse: collapse; font-size: var(--t-sm); line-height: 1.45; }
+.matrix th, .matrix td { font-family: var(--sans); padding: 0.75rem 0.8rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.matrix tbody tr:last-child > * { border-bottom: 0; }
+.matrix thead th { position: sticky; top: 0; background: var(--sunk); color: var(--ink); font-size: var(--t-md); font-weight: 700; border-bottom: 1px solid var(--rule-strong); }
+.matrix thead th a { color: inherit; }
+.matrix tbody th, .matrix thead th:first-child { width: 10.5rem; }
+.matrix tbody th { color: var(--ink); font-weight: 600; }
+.matrix td { color: var(--ink-soft); }
+.matrix .ours { background: color-mix(in srgb, var(--acc-tint) 60%, transparent); color: var(--ink); }
+.matrix thead .ours { background: var(--acc-tint); box-shadow: inset 0 3px 0 var(--acc); }
+.matrix small { display: block; margin-top: 0.25rem; font-size: var(--t-sm); color: var(--ink-faint); }
+.mark { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; }
+.mark-yes { color: var(--acc-text); }
+.mark-yes::before { content: "\2713"; }
+.mark-no { color: light-dark(#b42318, #f97066); }
+.mark-no::before { content: "\2715"; }
