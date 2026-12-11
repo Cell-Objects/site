@@ -76,6 +76,18 @@ def tidy_markdown(body):
     return "\n".join(lines).strip()
 
 
+def plain_excerpt(markdown, limit=280):
+    """The opening of a post as plain text, for search snippets and structured data."""
+    text = re.sub(r"```.*?```|~~~.*?~~~", " ", markdown or "", flags=re.S)
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", text)
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"[`*_>#|~]+", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
+
+
 def escape_inline(text):
     return re.sub(r"([\\`*_\[\]<>#|])", r"\\\1", text or "")
 
@@ -107,8 +119,10 @@ def write_issue_markdown(directory, raw_issue, record, comments):
     posts = post_block(record["author"], record["created"], "opened", record["url"], record["author"],
                        tidy_markdown(raw_issue.get("body")) or "_No description provided._")
     participants = [record["author"]]
+    post_list = []
     for comment in comments:
         login = (comment.get("user") or {}).get("login")
+        post_list.append({"login": login or "ghost", "date": comment["created_at"], "url": comment["html_url"]})
         posts += [""] + post_block(login, comment["created_at"], "commented", comment["html_url"], record["author"],
                                    tidy_markdown(comment.get("body")) or "_No text._")
         if login and login not in participants:
@@ -118,7 +132,9 @@ def write_issue_markdown(directory, raw_issue, record, comments):
         "permalink": record["page"],
         "route": "issues-tracker",
         "title": record["title"],
-        "description": f'{record["repo"]} #{record["number"]}: {record["title"]}'[:200],
+        "description": (f'{record["repo"]} #{record["number"]}: {record["title"]}. ' + plain_excerpt(raw_issue.get("body"), 160))[:200],
+        "excerpt": plain_excerpt(raw_issue.get("body")),
+        "ogType": "article",
         "repo": record["repo"],
         "number": record["number"],
         "state": record["state"],
@@ -131,6 +147,7 @@ def write_issue_markdown(directory, raw_issue, record, comments):
         "notes": record["notes"],
         "commentCount": len(comments),
         "participants": [login for login in participants if login],
+        "posts": post_list,
         "sections": [{"id": "about", "label": "Issue"}, {"id": "conversation", "label": "Conversation"}],
     }
     folder = os.path.join(directory, slug(record["repo"]))

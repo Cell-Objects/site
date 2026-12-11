@@ -2,8 +2,9 @@
 layout: layouts/base.njk
 permalink: /
 route: home
-title: "CellObjects: a tracking & development platform for Durable Objects"
-description: "Every celld issue, every fork and Mitosis, the maintained continuation, in one place. Human supervised, verified and tested."
+title: "CellObjects: celld issue tracker, celld forks and Mitosis, for self-hosted Durable Objects"
+description: "Every celld issue and every celld fork in one place, and Mitosis, a maintained celld continuation. Self-hosted Durable Objects, human supervised and tested."
+keywords: ["celld", "celld fork", "celld alternative", "celld issues", "celld forks", "celld archived", "celld Deno", "self-hosted Durable Objects", "Durable Objects self-hosted", "Cloudflare Durable Objects alternative", "open source Durable Objects", "self-hosted Cloudflare Workers", "Mitosis", "cellobjects", "Cello", "cellDST", "Durable Objects runtime"]
 sections:
   - { id: overview, label: "Overview" }
   - { id: what, label: "What it does" }
@@ -75,11 +76,14 @@ sections:
 <section class="figure-block" id="how-changes-land" aria-labelledby="how-changes-land-title">
   <h2 class="fig-h" id="how-changes-land-title"><span class="fig-no">Fig. 3</span> How a change lands in Mitosis</h2>
   <ol class="pipeline">
-    <li><strong>Tracked</strong><span>An issue in the tracker, linked to the celld issue or fork it came from.</span></li>
-    <li><strong>Reproduced</strong><span>A failing test or a written reproduction, before anything is fixed.</span></li>
-    <li><strong>Fixed</strong><span>One commit, one fix, with its reason in the message.</span></li>
-    <li><strong>Tested</strong><span>Built, run, and run against a real bucket, including data that celld wrote.</span></li>
-    <li><strong>Verified</strong><span>A person reads the change and the test results and signs off.</span></li>
+    <li class="step-human"><span class="step-who">Human</span><strong>Investigation</strong><span>A person reproduces the problem and gathers what is known: the issue, the forks' notes, the logs.</span></li>
+    <li class="step-ai"><span class="step-who">AI</span><strong>Diagramming</strong><span>AI maps the code paths and the state involved into diagrams, for people to check.</span></li>
+    <li class="step-human"><span class="step-who">Human</span><strong>Issue assessment</strong><span>A person confirms the bug, how far it reaches and how urgent it is.</span></li>
+    <li class="step-human"><span class="step-who">Human</span><strong>Problem & solution analysis</strong><span>A person works out what is wrong and how it should be fixed, before any code is written.</span></li>
+    <li class="step-ai"><span class="step-who">AI</span><strong>Coding</strong><span>AI writes the change to that plan: one fix, one commit.</span></li>
+    <li class="step-ai"><span class="step-who">AI</span><strong>Simulation</strong><span>AI runs the change through simulations and tests, including a real bucket with data celld wrote.</span></li>
+    <li class="step-human"><span class="step-who">Human</span><strong>Code review</strong><span>A person reads the change and the results, and signs off.</span></li>
+    <li class="step-merge"><span class="step-who">Lands</span><strong>Merge</strong><span>It lands on main, linked to its issue in the tracker.</span></li>
   </ol>
 </section>
 

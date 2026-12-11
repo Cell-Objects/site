@@ -4,11 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>{{ title }}</title>
+<title>{{ documentTitle }}</title>
 <meta name="description" content="{{ description }}">
-<meta property="og:title" content="{{ title }}">
+<meta name="keywords" content="{{ keywordList | join(', ') }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta name="robots" content="{% if route == '404' %}noindex, follow{% else %}index, follow, max-image-preview:large{% endif %}">
+<meta name="theme-color" content="#0a0a09">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:type" content="{{ ogType or 'website' }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:title" content="{{ documentTitle }}">
 <meta property="og:description" content="{{ description }}">
-<meta property="og:type" content="website">
+<meta property="og:image" content="{{ site.url }}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cell dividing, beside the words: CellObjects, a tracking and development platform for Durable Objects.">
+<meta property="og:locale" content="en_US">
+{%- if ogType == "article" %}
+<meta property="article:published_time" content="{{ created }}">
+<meta property="article:modified_time" content="{{ updatedAt }}">
+{%- endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ documentTitle }}">
+<meta name="twitter:description" content="{{ description }}">
+<meta name="twitter:image" content="{{ site.url }}/assets/og.png">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<script type="application/ld+json">{{ schema | safe }}</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <script>/* Dark unless the reader picked light with the switch, whatever the browser prefers. */ var theme = "dark"; try { theme = localStorage.getItem("theme") === "light" ? "light" : "dark"; } catch (error) {} document.documentElement.dataset.theme = theme;</script>
 <link rel="stylesheet" href="/assets/site.css?v={{ site.version }}">

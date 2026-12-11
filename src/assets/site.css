@@ -72,8 +72,11 @@
 html { font-size: clamp(100%, 0.5vw + 0.55rem, 150%); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 1.5rem; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; position: relative; background: var(--paper); color: var(--ink); font: 400 var(--t-md)/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
-a { color: var(--acc-text); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
+/* Links as celld drew them: in the text's own colour with a soft underline, green on hover. Long-form text
+   (issue conversations) keeps green links, as celld's docs did. */
+a { color: inherit; text-decoration-color: var(--rule-strong); text-underline-offset: 0.1875rem; text-decoration-thickness: 1px; }
+a:hover { color: var(--acc-text); text-decoration-color: currentColor; }
+.gh-body a { color: var(--acc-text); text-decoration-color: color-mix(in srgb, var(--acc-text) 45%, transparent); }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 3px; }
 code, pre, kbd { font-family: var(--mono); font-size: 0.9em; }
 :not(pre) > code { background: var(--code-bg); color: var(--code-fg); padding: 0.08em 0.35em; border-radius: 4px; }
@@ -287,8 +290,10 @@ body::after {
 .point, .card { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.4rem 1.4rem 1.2rem; display: flex; flex-direction: column; }
 .point h2, .card h2 { font-size: var(--t-2xl); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; display: flex; gap: 0.6rem; align-items: baseline; }
 .point-no { font-size: var(--t-sm); color: var(--ink-faint); }
+.point-no::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.45em; background: var(--acc); vertical-align: 0.12em; }
 .point p, .card p { color: var(--ink-soft); font-size: var(--t-lg); line-height: 1.45; margin: 0.8rem 0 1rem; flex: 1; }
 .more { font-weight: 600; text-decoration: none; }
+.more:hover { text-decoration: underline; }
 
 .figure-block { padding-top: clamp(1.5rem, 4vw, 2.5rem); padding-bottom: clamp(1.5rem, 4vw, 2.5rem); }
 .readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
@@ -340,8 +345,6 @@ body::after {
 .issues .labels { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.35rem; }
 .label { font-family: var(--mono); font-size: var(--t-xs); color: var(--ink-faint); border: 1px solid var(--rule); border-radius: 999px; padding: 0 0.45rem; }
 .state { font-family: var(--mono); font-size: var(--t-sm); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
-.state-open { color: var(--open); }
-.state-closed { color: var(--closed); }
 .note { display: inline-flex; gap: 0.3rem; align-items: center; font-family: var(--mono); font-size: var(--t-sm); color: var(--other); background: var(--other-tint); border: 1px solid color-mix(in srgb, var(--other) 45%, transparent); border-radius: 6px; padding: 0.1rem 0.45rem; margin: 0 0.3rem 0.3rem 0; text-decoration: none; white-space: nowrap; }
 .issues td:last-child { min-width: 9.5rem; }
 .note-fixed { color: var(--acc-text); background: var(--acc-tint); border-color: color-mix(in srgb, var(--acc) 50%, transparent); }
@@ -397,10 +400,8 @@ body::after {
 .issue-head h1 { max-width: 34ch; font-size: clamp(2rem, 4.4vw, 3rem); }
 .issue-number { font-weight: 300; color: var(--ink-faint); }
 .issue-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; color: var(--ink-soft); font-size: var(--t-md); margin: 0; }
-.state-pill { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.85rem; border-radius: 999px; font-weight: 600; font-size: var(--t-sm); color: #fff; background: var(--acc-block); }
+.state-pill { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.85rem; border-radius: 999px; font-weight: 600; font-size: var(--t-sm); }
 .state-pill svg { width: 1rem; height: 1rem; }
-.state-pill-closed { background: light-dark(#8250df, #8957e5); }
-.state-pill-not-planned { background: light-dark(#59636e, #6e7681); }
 
 .issue-body { display: grid; grid-template-columns: minmax(0, 1fr) 12.5rem; gap: 2rem; align-items: start; padding-bottom: 3rem; }
 .gh-timeline { position: relative; min-width: 0; }
@@ -516,3 +517,36 @@ body::after {
   .page-updated-pill { top: calc(var(--shell-top) + var(--grid-ruler) + 0.4rem); right: 0.6rem; }
 }
 @media print { .page-updated-pill { position: static; } }
+
+/* ---------- Square markers for plain lists (celld's .points li:before) ---------- */
+.plain { list-style: none; padding-left: 0; }
+.plain li { position: relative; padding-left: 1.2rem; }
+.plain li::before { content: ""; position: absolute; left: 0.1rem; top: 0.62em; width: 0.42rem; height: 0.42rem; background: var(--acc); }
+
+/* ---------- Status as a tinted pill, as celld's service states ---------- */
+.state { display: inline-block; padding: 0.08rem 0.55rem; border-radius: 999px; }
+.state-open { color: var(--acc-text); background: var(--acc-tint); }
+.state-closed { color: var(--ink-soft); background: var(--sunk); }
+.state-pill { border: 1px solid transparent; }
+.state-pill-open { color: var(--acc-text); background: var(--acc-tint); border-color: color-mix(in srgb, var(--acc) 35%, transparent); }
+.state-pill-closed { color: light-dark(#6639ba, #c297ff); background: light-dark(#efe7fb, #2a1f3d); border-color: color-mix(in srgb, #8250df 35%, transparent); }
+.state-pill-not-planned { color: var(--ink-soft); background: var(--sunk); border-color: var(--rule-strong); }
+
+/* ---------- Fig. 3: eight steps, each marked human or AI ---------- */
+.pipeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pipeline li { display: flex; flex-direction: column; gap: 0.3rem; }
+.pipeline li::before { margin-bottom: 0; }
+.step-who { align-self: flex-start; font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.05rem 0.5rem; border-radius: 999px; border: 1px solid var(--ink); color: var(--ink); }
+.step-ai .step-who { border-style: dashed; color: var(--ink-soft); border-color: var(--ink-soft); }
+.step-merge .step-who { background: var(--acc-block); border-color: transparent; color: var(--on-acc-block); }
+.pipeline li:nth-child(4n)::after { display: none; }
+@media (max-width: 1100px) { .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pipeline { grid-template-columns: 1fr; } }
+
+/* Card numbers keep their square marker on the same line; Fig. 3 numbers in grey like the others. */
+.point-no { display: inline-flex; align-items: center; flex: none; white-space: nowrap; }
+.pipeline li::before { color: var(--ink-faint); }
+/* The tracker table fits its column: tighter cells, smaller note chips. */
+.issues th, .issues td { padding-left: 0.7rem; padding-right: 0.7rem; }
+.issues .note { font-size: var(--t-xs); padding: 0.05rem 0.4rem; }
+.issues td:last-child { min-width: 8rem; }

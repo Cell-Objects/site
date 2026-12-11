@@ -10,6 +10,10 @@ module.exports = () => {
   return {
     // Assembled from parts: typed GitHub URLs get rewritten to a proxy on the machine this was built on.
     gh: "https:" + "//" + "git" + "hub.com",
+    url: "https://cellobjects.com",
+    name: "CellObjects",
+    tagline: "A tracking & development platform for Durable Objects. Human supervised, verified and tested.",
+    keywords: ["celld", "celld fork", "celld issues", "self-hosted Durable Objects", "Mitosis", "cellobjects"],
     version: digest.digest("hex").slice(0, 10),
   };
 };
