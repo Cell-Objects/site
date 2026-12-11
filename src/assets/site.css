@@ -4,28 +4,28 @@
 
 :root {
   color-scheme: dark;
-  /* celld's neutrals: warm paper and ink */
-  --paper: light-dark(#fbfaf7, #0a0a09);
-  --panel: light-dark(#ffffff, #121211);
-  --sunk: light-dark(#f0eee8, #1a1a18);
-  --ink: light-dark(#121212, #efede7);
-  --ink-soft: light-dark(#3d3b37, #c9c6be);
-  --ink-faint: light-dark(#6e6a62, #928e85);
+  /* celld's neutrals, warm paper and ink; the light paper toned down to a soft stone to be easier to read */
+  --paper: light-dark(#eeebe3, #0a0a09);
+  --panel: light-dark(#f6f4ee, #121211);
+  --sunk: light-dark(#e4e0d6, #1a1a18);
+  --ink: light-dark(#1a1917, #efede7);
+  --ink-soft: light-dark(#3f3d38, #c9c6be);
+  --ink-faint: light-dark(#67635b, #928e85);
   --rule: color-mix(in srgb, var(--ink) 12%, transparent);
   --rule-strong: color-mix(in srgb, var(--ink) 26%, transparent);
   --rule-ink: var(--ink);
   /* celld's second color, its code blocks and its shadow */
   --other: light-dark(#2b4fbd, #7f9cf5);
-  --other-tint: light-dark(#e1e8fa, #182244);
-  --code-bg: light-dark(#f4f1e9, #161614);
-  --code-head: light-dark(#e9e5da, #181817);
+  --other-tint: light-dark(#dde3f2, #182244);
+  --code-bg: light-dark(#e8e4d9, #161614);
+  --code-head: light-dark(#ddd8cb, #181817);
   --code-fg: light-dark(#292722, #f2f0ea);
   --shadow: light-dark(rgba(18, 18, 18, 0.16), rgba(0, 0, 0, 0.6));
   --acc: light-dark(#10803f, #3fc472);            /* celld's green: marks, rules, logo, grid */
   --acc-text: light-dark(#0b652f, #62d68c);       /* text and links */
   --acc-block: light-dark(#0b652f, #196f40);      /* solid buttons */
   --acc-block-hover: light-dark(#084d24, #125430);
-  --acc-tint: light-dark(#d6efdf, #10301d);
+  --acc-tint: light-dark(#d3e8d8, #10301d);
   --acc-glow: light-dark(rgb(16 128 63 / 0.26), rgb(63 196 114 / 0.38));
   --on-acc-block: #ffffff;
   /* celld's type scale */
