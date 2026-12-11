@@ -388,8 +388,8 @@ body::after {
   body::before, body::after { display: none; }
 }
 
-/* ---------- Mitosis: HUMAN DRIVEN ---------- */
-.shout { margin: 0 0 1.5rem; font-weight: 800; font-size: clamp(3.25rem, 9vw, 7.5rem); line-height: 0.84; letter-spacing: -0.045em; text-transform: uppercase; color: var(--ink); }
+/* ---------- Mitosis: Human driven ---------- */
+.shout { margin: 0 0 1.5rem; font-weight: 800; font-size: clamp(3.25rem, 9vw, 7.5rem); line-height: 0.9; letter-spacing: -0.04em; color: var(--ink); }
 
 /* ---------- Issue pages: laid out like GitHub's ---------- */
 .issue-head h1 { max-width: 34ch; font-size: clamp(2rem, 4.4vw, 3rem); }
