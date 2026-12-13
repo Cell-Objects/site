@@ -299,7 +299,7 @@ def main():
     forks = read_pages(os.path.join(raw, "forks.json"))
     if command == "heads":
         for fork in forks:
-            print(fork["owner"]["login"], fork["name"], fork["default_branch"])
+            print(fork["owner"]["login"], fork["name"], fork["default_branch"], fork.get("pushed_at") or "-")
     elif command == "issue-repos":
         for fork in forks:
             if fork.get("has_issues"):

@@ -23,13 +23,20 @@ gh api --paginate "repos/$UPSTREAM/forks?per_page=100&sort=newest" > "$RAW/forks
 echo "compare each fork with upstream main"
 mkdir -p "$RAW/compare"
 python3 -I "$HERE/scripts/shape-data.py" heads "$RAW" > "$RAW/fork-heads.txt"
+# A fork's comparison is kept while the fork's pushed_at is the one it was made at, so a run
+# only asks again for forks that pushed since; a failed call is asked again on the next run.
 compare_one() {
-  local owner=$1 name=$2 branch=$3 out
+  local owner=$1 name=$2 branch=$3 pushed=$4 out stamp
   out="$RAW/compare/${owner}__${name}.json"
-  [ -s "$out" ] && return 0
-  gh api "repos/$UPSTREAM/compare/main...${owner}:${name}:${branch}" \
+  stamp="$RAW/compare/${owner}__${name}.pushed"
+  [ -s "$out" ] && [ "$(cat "$stamp" 2>/dev/null)" = "$pushed" ] && return 0
+  if gh api "repos/$UPSTREAM/compare/main...${owner}:${name}:${branch}" \
     --jq '{ahead_by, behind_by, status, last: (.commits[-1] // null | if . then {sha: .sha, date: .commit.committer.date, message: (.commit.message | split("\n")[0])} else null end)}' \
-    > "$out" 2>/dev/null || echo '{"error": true}' > "$out"
+    > "$out" 2>/dev/null; then
+    printf '%s' "$pushed" > "$stamp"
+  else
+    echo '{"error": true}' > "$out"; rm -f "$stamp"
+  fi
 }
 export -f compare_one; export RAW UPSTREAM
 xargs -P 8 -L 1 bash -c 'compare_one "$@"' _ < "$RAW/fork-heads.txt"
