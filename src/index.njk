@@ -3,7 +3,7 @@ layout: layouts/base.njk
 permalink: /
 route: home
 title: "CellObjects: celld issue tracker, celld forks and Mitosis, for self-hosted Durable Objects"
-description: "Every celld issue and every celld fork in one place, and Mitosis, a maintained celld continuation. Self-hosted Durable Objects, human supervised and tested."
+description: "Every celld issue and every celld fork in one place, and Mitosis, a maintained celld continuation in production since November 2026. Self-hosted Durable Objects, human reviewed and tested."
 keywords: ["celld", "celld fork", "celld alternative", "celld issues", "celld forks", "celld archived", "celld Deno", "self-hosted Durable Objects", "Durable Objects self-hosted", "Cloudflare Durable Objects alternative", "open source Durable Objects", "self-hosted Cloudflare Workers", "Mitosis", "cellobjects", "Cello", "cellDST", "Durable Objects runtime"]
 sections:
   - { id: overview, label: "Overview" }
@@ -19,11 +19,11 @@ sections:
     <h1>A tracking &amp; development platform for Durable&nbsp;Objects.</h1>
   </div>
   <div class="hero-text">
-    <p class="hero-sub"><span class="stamp">Human supervised</span> <span class="stamp">Verified</span> <span class="stamp">Tested</span></p>
+    <p class="hero-sub"><span class="stamp">Human supervised</span> <span class="stamp">In production</span> <span class="stamp">Verified</span> <span class="stamp">Tested</span></p>
     <p class="hero-body">
       celld, the self-hosted Durable Objects runtime, was archived on 10&nbsp;December&nbsp;2026 and its source
       removed. CellObjects keeps what is left in one place: every issue tracked, every fork visible, and
-      <a href="/mitosis/">Mitosis</a>, a continuation in which a person reviews and tests each change before it lands.
+      <a href="/mitosis/">Mitosis</a>, a continuation that already runs in production, in which a person reviews and tests each change before it lands.
     </p>
     <div class="actions">
       <a class="btn btn-primary" href="/issues-tracker/">Open the issue tracker</a>
@@ -54,8 +54,8 @@ sections:
   </article>
   <article class="point">
     <h2><span class="point-no">03</span> Mitosis, verified</h2>
-    <p>A continuation of celld v0.6.3 under the Apache License 2.0. One fix per commit; each one built, tested
-      against a real bucket and signed off by a person.</p>
+    <p>A continuation of celld v0.6.3 under the Apache License 2.0, in production since November 2026. One fix
+      per commit; each one built, tested against a real bucket and signed off by a person.</p>
     <a class="more" href="/mitosis/">Mitosis →</a>
   </article>
 </section>
@@ -95,6 +95,9 @@ sections:
     share one bucket are a fleet, and the bucket you own holds the long-term state.
   </p>
   <p class="equation">mitosis = celld v0.6.3 + fixes that a person has verified</p>
+  <p class="fig-note">In production since November 2026: a two-node fleet behind the Matrix homeservers of
+    refill.chat and cellobjects.com, including <a href="/community/#chat">our community chat</a>.
+    <a href="/mitosis/#production">What production proved</a>.</p>
 </section>
 
 <section class="closing" id="get-started">
