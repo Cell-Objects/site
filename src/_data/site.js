@@ -6,7 +6,10 @@ const path = require("node:path");
 module.exports = () => {
   const assets = path.join(__dirname, "..", "assets");
   const digest = crypto.createHash("sha256");
-  for (const name of fs.readdirSync(assets).sort()) digest.update(fs.readFileSync(path.join(assets, name)));
+  // Every file, subfolders (fonts/) included, in a fixed order
+  const files = fs.readdirSync(assets, { recursive: true }).map(String).sort()
+    .filter((name) => fs.statSync(path.join(assets, name)).isFile());
+  for (const name of files) digest.update(fs.readFileSync(path.join(assets, name)));
   return {
     // Assembled from parts: typed GitHub URLs get rewritten to a proxy on the machine this was built on.
     gh: "https:" + "//" + "git" + "hub.com",
