@@ -1,0 +1,59 @@
+---
+layout: layouts/base.njk
+permalink: /what-can-be-built/
+route: what-can-be-built
+title: "What can be built with Mitosis: chat rooms, AI agents, live documents, jobs · CellObjects"
+description: "Chat rooms, AI agents, live documents, background jobs, a database per customer, websites and APIs: what self-hosted Durable Objects are good for, with an example project for each."
+keywords: ["what to build with Durable Objects", "Durable Objects examples", "self-hosted Durable Objects", "AI agents", "chat rooms", "live documents", "background jobs", "database per customer", "Mitosis", "cellobjects"]
+sections:
+  - { id: what-can-be-built, label: "What can be built" }
+---
+<link rel="stylesheet" href="/assets/scenes.css?v={{ site.version }}">
+<section class="built" id="what-can-be-built" aria-labelledby="built-title" data-slides>
+  <header class="built-head">
+    <p class="eyebrow">What can be built</p>
+    <h1 id="built-title">Built for apps that remember.</h1>
+    <p class="lead">A cell is a small server with a name and its own SQLite database. Make one for each room, agent or customer, and run them all on your own machines.</p>
+    <button class="btn built-toggle" type="button" data-slides-toggle hidden>Pause animations</button>
+  </header>
+
+  <ul class="built-grid">
+    <li class="built-item">
+      <div class="slide"><canvas data-scene="room" aria-hidden="true"></canvas><span class="specimen-corner" aria-hidden="true"></span></div>
+      <h2>Chat rooms</h2>
+      <p>One cell holds the room. Everyone connects to it, so everyone sees the same messages in the same order.</p>
+      <a class="more" href="{{ site.gh }}/Cell-Objects/mitosis/tree/main/examples/wsecho">WebSocket example →</a>
+    </li>
+    <li class="built-item">
+      <div class="slide"><canvas data-scene="agent" aria-hidden="true"></canvas><span class="specimen-corner" aria-hidden="true"></span></div>
+      <h2>AI agents</h2>
+      <p>One cell per agent, memory included. It wakes when someone writes, and costs almost nothing asleep.</p>
+      <a class="more" href="{{ site.gh }}/Cell-Objects/mitosis/tree/main/examples/pi">Agent example →</a>
+    </li>
+    <li class="built-item">
+      <div class="slide"><canvas data-scene="document" aria-hidden="true"></canvas><span class="specimen-corner" aria-hidden="true"></span></div>
+      <h2>Live documents</h2>
+      <p>Every edit goes through the cell that holds the page, one at a time, so nobody's copy drifts.</p>
+      <a class="more" href="{{ site.gh }}/Cell-Objects/mitosis/tree/main/examples/rpc">Method call example →</a>
+    </li>
+    <li class="built-item">
+      <div class="slide"><canvas data-scene="job" aria-hidden="true"></canvas><span class="specimen-corner" aria-hidden="true"></span></div>
+      <h2>Background jobs</h2>
+      <p>Answer now, do the slow part later. A job that fails goes back in the queue and gets another try.</p>
+      <a class="more" href="{{ site.gh }}/Cell-Objects/mitosis/tree/main/examples/queues">Queues example →</a>
+    </li>
+    <li class="built-item">
+      <div class="slide"><canvas data-scene="customer" aria-hidden="true"></canvas><span class="specimen-corner" aria-hidden="true"></span></div>
+      <h2>A database per customer</h2>
+      <p>New customer, new cell. Each one keeps its own SQLite database, apart from all the others.</p>
+      <a class="more" href="{{ site.gh }}/Cell-Objects/mitosis/tree/main/examples/counter">Counter example →</a>
+    </li>
+    <li class="built-item">
+      <div class="slide"><canvas data-scene="website" aria-hidden="true"></canvas><span class="specimen-corner" aria-hidden="true"></span></div>
+      <h2>Websites and APIs</h2>
+      <p>Ship the pages and the API behind them together, from the <code>wrangler.json</code> you already have.</p>
+      <a class="more" href="{{ site.gh }}/Cell-Objects/mitosis/tree/main/examples/static-assets">Static site example →</a>
+    </li>
+  </ul>
+</section>
+<script src="/assets/scenes.js?v={{ site.version }}" defer></script>

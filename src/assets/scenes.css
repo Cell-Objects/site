@@ -1,0 +1,40 @@
+/* "What can be built": six animated slides (scenes.js), each above a title and one plain sentence.
+   Wide and narrow slides take turns down the page, on the 12 columns of the layout grid. */
+.built {
+  --slide: light-dark(#f6f4ee, #0d0f0d);        /* the slide's glass; also what the cells are filled with */
+  --slide-warm: light-dark(#b4560f, #f0a45c);   /* the third color, beside green and blue: people, retries */
+  container-type: inline-size;
+  padding-top: clamp(2.5rem, 6vw, 4.5rem); padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+.built-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.25rem 2rem; align-items: end; margin-bottom: clamp(2rem, 5cqi, 3.5rem); }
+.built-head .eyebrow, .built-head h1 { grid-column: 1 / -1; margin: 0; }
+.built-head h1 { font-size: clamp(2.25rem, 7.2cqi, 4.25rem); font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; text-wrap: balance; }
+.built-head .lead { margin: 0; max-width: 54ch; }
+.built-toggle { min-height: 2.75rem; padding: 0 1rem; font: 600 var(--t-sm)/1 var(--sans); white-space: nowrap; cursor: pointer; }
+
+.built-grid { display: grid; gap: 3rem 2rem; margin: 0; padding: 0; list-style: none; }
+.built-item { display: flex; flex-direction: column; min-width: 0; }
+.slide { position: relative; height: 18.75rem; border: 1px solid var(--rule-strong); background: var(--slide); }
+.slide canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* These two run past the slide's edges, so they fade out there */
+.slide canvas[data-scene="customer"] { -webkit-mask: linear-gradient(to right, transparent, #000 16%); mask: linear-gradient(to right, transparent, #000 16%); }
+.slide canvas[data-scene="job"] { -webkit-mask: linear-gradient(to right, transparent, #000 9% 91%, transparent); mask: linear-gradient(to right, transparent, #000 9% 91%, transparent); }
+.slide .specimen-corner { inset: 10px; --m: var(--rule-strong); }
+.built-item h2 { margin-top: 1.25rem; font-size: var(--t-2xl); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
+.built-item p { margin: 0.6rem 0 0.9rem; max-width: 46ch; font-size: var(--t-lg); line-height: 1.45; color: var(--ink-soft); text-wrap: pretty; }
+
+/* Room for the fixed "Page updated" tag above the heading */
+@media (max-width: 1023px) { .built { padding-top: 4rem; } }
+
+@container (min-width: 36rem) {
+  .built-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .built-item { grid-column: span 6; }
+}
+@container (min-width: 46rem) {
+  .built-item:nth-child(4n + 1), .built-item:nth-child(4n) { grid-column: span 7; }
+  .built-item:nth-child(4n + 2), .built-item:nth-child(4n + 3) { grid-column: span 5; }
+}
+@container (max-width: 35.99rem) {
+  .built-head { grid-template-columns: minmax(0, 1fr); }
+  .built-toggle { justify-self: start; }
+}
